@@ -190,9 +190,9 @@ document.getElementById('clear').onclick = () => { state[task].fill('W'); render
 document.getElementById('check').onclick = () => {
   const sol = TASKS[task].solution;
   let wrong = 0;
-  cells.forEach((c, i) => { const bad = state[task][i] !== sol[i]; c.classList.toggle('bad', bad); wrong += bad; });
+  state[task].forEach((v, i) => { wrong += v !== sol[i]; }); // no per-cell highlight: student must find mistakes
   msg.className = wrong ? 'bad' : 'ok';
-  msg.textContent = wrong ? `Špatně vybarvených políček: ${wrong}. Oprav je (jsou orámovaná).` : 'Výborně, obrázek je správně!';
+  msg.textContent = wrong ? `Počet chyb: ${wrong}` : 'Správně!';
 };
 
 load(1);
